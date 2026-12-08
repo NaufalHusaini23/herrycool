@@ -1,0 +1,22 @@
+kolom,peran,keterangan
+id_pasangan,id,"Kunci (L = latih, V = validasi, U = uji)"
+id_toko,id,Kunci ke katalog_toko.csv
+id_pembanding,id,Kunci ke katalog_pembanding_*.csv
+teks_toko,fitur teks,"Variasi penulisan nama produk toko (asli POS atau sintetis) dari data Model 1, konsisten dengan jenis dan kemasan item"
+nama_toko,fitur teks,Nama standar item toko
+nama_pembanding,fitur teks,Nama standar pembanding (sintetis)
+jenis_toko,fitur atribut,Menentukan relevansi
+jenis_pembanding,fitur atribut,Menentukan relevansi
+merek_toko,fitur atribut,Tidak menentukan relevansi
+merek_pembanding,fitur atribut,Dipakai sebagai grup validasi silang. Tidak menentukan relevansi
+kemasan_toko,fitur atribut,Menentukan relevansi (freon)
+kemasan_pembanding,fitur atribut,Menentukan relevansi (freon)
+varian_toko,fitur atribut,Menentukan relevansi
+varian_pembanding,fitur atribut,Menentukan relevansi
+ukuran_toko,fitur atribut,Tidak menentukan relevansi
+ukuran_pembanding,fitur atribut,Tidak menentukan relevansi
+harga_per_satuan_toko,fitur atribut,Tidak menentukan relevansi
+harga_per_satuan_pembanding,fitur atribut,Tidak menentukan relevansi
+rasio_harga,turunan,harga_per_satuan_pembanding dibagi harga_per_satuan_toko
+arah_harga,turunan,"pembanding_lebih_murah (rasio di bawah 0,9), setara, atau pembanding_lebih_mahal (di atas 1,1). Hanya untuk relevansi 2; lainnya tidak_berlaku. Bukan target"
+relevansi,TARGET,2 = jenis sama dan kemasan dan varian sama (freon) atau varian sama (kabel dan pipa); 1 = jenis sama saja; 0 = jenis berbeda

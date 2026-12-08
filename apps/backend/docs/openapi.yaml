@@ -1,0 +1,195 @@
+openapi: 3.0.3
+info:
+  title: Herry Cool - API Backend
+  version: 1.0.0
+  description: |
+    Backend website Herry Cool (Express + SQLite). Menjadi penghubung antara website dan layanan AI (FastAPI),
+    sehingga kunci rahasia tidak pernah sampai ke browser.
+
+    **Masuk:** panggil `POST /auth/login`, lalu kirim `Authorization: Bearer <token>` pada endpoint admin.
+    Di halaman ini klik tombol *Authorize* dan tempel token.
+
+    **Galat** selalu berbentuk `{"detail": "pesan untuk pengguna"}` dengan kode HTTP yang sesuai
+    (401 belum masuk, 403 tidak berhak, 404 tidak ada, 409 bentrok, 413 terlalu besar, 415 jenis file salah,
+    422 data tidak valid, 429 terlalu banyak permintaan, 502 layanan AI tidak terjangkau).
+servers:
+  - url: /api/v1
+tags:
+  - { name: Publik, description: Tanpa login }
+  - { name: AI, description: Diteruskan ke layanan AI (dibatasi 20 permintaan per menit per alamat) }
+  - { name: Auth }
+  - { name: Stok, description: Pemilik dan staf }
+  - { name: Produk, description: Pemilik }
+  - { name: Akun, description: Pemilik }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  schemas:
+    Galat:
+      type: object
+      properties: { detail: { type: string, example: Stok tidak cukup. Stok sekarang 5, tidak bisa dikurangi 9. } }
+    Produk:
+      type: object
+      properties:
+        id: { type: string, example: P015 }
+        name: { type: string, example: Freon R32 Ecer }
+        price_rp: { type: integer, example: 95000 }
+        price_unit: { type: string, example: per kg }
+        stock: { type: number, example: 12.5 }
+        stock_unit: { type: string, example: kg }
+        stock_status: { type: string, enum: [Normal, Rendah, Habis] }
+        brand: { type: string }
+        packaging: { type: string }
+        product_type: { type: string, example: Freon R32 }
+        image_url: { type: string, nullable: true, description: Alamat foto yang diunggah pemilik; null bila belum ada }
+    Stok:
+      type: object
+      required: [mode, jumlah]
+      properties:
+        mode: { type: string, enum: [tambah, kurangi, atur] }
+        jumlah: { type: number, minimum: 0, example: 5 }
+        catatan: { type: string, maxLength: 200 }
+paths:
+  /health:
+    get:
+      tags: [Publik]
+      summary: Cek server hidup dan jumlah produk
+      responses: { "200": { description: OK } }
+  /products:
+    get:
+      tags: [Publik]
+      summary: Daftar semua produk dengan harga dan status stok
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Produk" } } } } }
+  /products/{id}/image:
+    get:
+      tags: [Publik]
+      summary: Foto produk (bila sudah diunggah)
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: Gambar JPG, PNG, atau WebP }
+        "304": { description: Tidak berubah }
+        "404": { description: Belum ada foto, content: { application/json: { schema: { $ref: "#/components/schemas/Galat" } } } }
+  /products/{id}/explain:
+    get:
+      tags: [AI]
+      summary: Penjelasan produk, produk mirip beserta alasannya, dan fakta bersumber
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, "404": { description: Produk tidak ada }, "429": { description: Terlalu banyak permintaan }, "502": { description: Layanan AI tidak terjangkau } }
+  /recognize:
+    post:
+      tags: [AI]
+      summary: Kenali jenis produk dari nama yang berantakan (Model 1)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [text], properties: { text: { type: string, maxLength: 300, example: "Jual Freon R 32 Chemours" } } } } }
+      responses: { "200": { description: OK }, "422": { description: Teks kosong atau terlalu panjang } }
+  /compare:
+    post:
+      tags: [AI]
+      summary: Urutkan produk pembanding paling relevan (Model 2, data pembanding sintetis)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [text], properties: { text: { type: string }, top_k: { type: integer, minimum: 1, maximum: 10, default: 5 } } } } }
+      responses: { "200": { description: OK }, "422": { description: Data tidak valid } }
+  /chat:
+    post:
+      tags: [AI]
+      summary: Tanya chatbot (intent, RAG, Gemini)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message]
+              properties:
+                message: { type: string, maxLength: 1000 }
+                product_id: { type: string, nullable: true }
+                history: { type: array, maxItems: 20, items: { type: object, properties: { role: { type: string, enum: [user, assistant] }, content: { type: string } } } }
+      responses: { "200": { description: OK }, "422": { description: Data tidak valid }, "502": { description: Layanan AI tidak terjangkau } }
+  /dashboard:
+    get:
+      tags: [Publik]
+      summary: Dasbor ringkasan stok dan harga (data asli); bagian `dalam` hanya muncul bila sudah masuk
+      parameters:
+        - { name: jenis, in: query, schema: { type: string } }
+        - { name: merek, in: query, schema: { type: string } }
+        - { name: kategori, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string, enum: [Normal, Rendah, Habis] } }
+      responses: { "200": { description: OK } }
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Masuk. Dibatasi 10 percobaan gagal per 15 menit.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [username, password], properties: { username: { type: string }, password: { type: string } } } } }
+      responses: { "200": { description: Token dan data akun }, "401": { description: Username atau kata sandi salah }, "429": { description: Terlalu banyak percobaan } }
+  /auth/me:
+    get: { tags: [Auth], security: [{ bearer: [] }], summary: Data akun yang sedang masuk, responses: { "200": { description: OK }, "401": { description: Belum masuk } } }
+  /auth/ganti-password:
+    post:
+      tags: [Auth]
+      security: [{ bearer: [] }]
+      summary: Ganti kata sandi sendiri
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [lama, baru], properties: { lama: { type: string }, baru: { type: string, minLength: 8 } } } } } }
+      responses: { "200": { description: OK }, "422": { description: Kata sandi baru kurang dari 8 karakter } }
+  /admin/products:
+    get: { tags: [Stok], security: [{ bearer: [] }], summary: Daftar produk lengkap untuk pengelola, responses: { "200": { description: OK } } }
+    post:
+      tags: [Produk]
+      security: [{ bearer: [] }]
+      summary: Tambah produk (pemilik)
+      responses: { "201": { description: Dibuat }, "403": { description: Bukan pemilik }, "409": { description: Nama sudah ada }, "422": { description: Data tidak valid } }
+  /admin/products/{id}:
+    patch:
+      tags: [Produk]
+      security: [{ bearer: [] }]
+      summary: Ubah nama, merek, harga, batas stok menipis, atau pengganti (pemilik)
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, "403": { description: Bukan pemilik }, "404": { description: Tidak ada } }
+  /admin/products/{id}/stock:
+    post:
+      tags: [Stok]
+      security: [{ bearer: [] }]
+      summary: Tambah, kurangi, atau atur stok. Setiap perubahan tercatat (siapa, kapan, sebelum, sesudah).
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/Stok" } } } }
+      responses: { "200": { description: OK }, "422": { description: Stok tidak cukup atau data tidak valid } }
+  /admin/products/{id}/image:
+    put:
+      tags: [Produk]
+      security: [{ bearer: [] }]
+      summary: Unggah foto produk (pemilik). Body berisi file gambar mentah, maksimal 1 MB.
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody: { required: true, content: { image/jpeg: { schema: { type: string, format: binary } }, image/png: { schema: { type: string, format: binary } }, image/webp: { schema: { type: string, format: binary } } } }
+      responses: { "200": { description: OK }, "413": { description: Lebih dari 1 MB }, "415": { description: Bukan gambar JPG, PNG, atau WebP } }
+    delete:
+      tags: [Produk]
+      security: [{ bearer: [] }]
+      summary: Hapus foto (kembali ke ilustrasi bawaan)
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK } }
+  /admin/stock/export:
+    get: { tags: [Stok], security: [{ bearer: [] }], summary: Unduh stok sebagai CSV, responses: { "200": { description: File CSV } } }
+  /admin/stock/import:
+    post:
+      tags: [Stok]
+      security: [{ bearer: [] }]
+      summary: Perbarui stok lewat CSV (kolom id_produk dan stok). terapkan=false hanya pratinjau.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [csv], properties: { csv: { type: string }, terapkan: { type: boolean, default: false }, nama_file: { type: string } } } } }
+      responses: { "200": { description: Pratinjau atau hasil penerapan }, "422": { description: Ada baris yang salah; belum ada stok yang diubah } }
+  /admin/stock-log:
+    get: { tags: [Stok], security: [{ bearer: [] }], summary: Riwayat perubahan stok, responses: { "200": { description: OK } } }
+  /admin/inference-log:
+    get: { tags: [Stok], security: [{ bearer: [] }], summary: Riwayat hasil layanan AI (pengenalan nama, pembanding, chat web dan Telegram), responses: { "200": { description: OK } } }
+  /admin/audit-log:
+    get: { tags: [Akun], security: [{ bearer: [] }], summary: Catatan tindakan pengelola (pemilik), responses: { "200": { description: OK } } }
+  /admin/users:
+    get: { tags: [Akun], security: [{ bearer: [] }], summary: Daftar akun (pemilik), responses: { "200": { description: OK } } }
+    post: { tags: [Akun], security: [{ bearer: [] }], summary: Buat akun staf (pemilik). Tidak ada pendaftaran terbuka., responses: { "201": { description: Dibuat }, "409": { description: Username dipakai } } }
+  /admin/users/{id}:
+    patch: { tags: [Akun], security: [{ bearer: [] }], summary: Aktifkan, nonaktifkan, atau reset kata sandi akun (pemilik), parameters: [{ name: id, in: path, required: true, schema: { type: integer } }], responses: { "200": { description: OK } } }

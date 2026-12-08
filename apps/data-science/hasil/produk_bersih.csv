@@ -1,0 +1,23 @@
+id_produk,nama_standar,jenis_produk,merek,kategori_baku,varian,kemasan,satuan_harga,harga_jual_rp,ukuran_numerik,satuan_ukuran,ukuran_asal,harga_per_satuan_rp,satuan_standar,stok,status_stok,ukuran_asumsi,perlu_konfirmasi_pemilik,nilai_persediaan_rp
+P010,Freon R11 Ecer,Freon R11,Tanpa merek,Freon,Standar,Ecer,per kg,60000,1.0,kg,pemilik,60000,per kg,9.0,Normal,False,False,540000
+P011,Freon R11 Can,Freon R11,Tanpa merek,Freon,Standar,Can,per can,347000,5.8,kg,asumsi_tim,59828,per kg,0.0,Habis,True,False,0
+P012,Freon R134a Ecer,Freon R134a,Tanpa merek,Freon,Standar,Ecer,per kg,190000,1.0,kg,pemilik,190000,per kg,9.6,Normal,False,False,1824000
+P013,Freon R134a Chemours Can,Freon R134a,Chemours,Freon,Standar,Can,per can,2450000,13.6,kg,asumsi_tim,180147,per kg,0.0,Habis,True,False,0
+P014,Freon R134a Jincool Kaleng,Freon R134a,Jincool,Freon,Standar,Kaleng,per kaleng,86000,0.45,kg,asumsi_tim,191111,per kg,25.0,Normal,True,False,2150000
+P015,Freon R22 Chemours Can,Freon R22,Chemours,Freon,Standar,Can,per can,1950000,13.6,kg,asumsi_tim,143382,per kg,0.0,Habis,True,False,0
+P016,Freon R22 Ecer,Freon R22,Tanpa merek,Freon,Standar,Ecer,per kg,180000,1.0,kg,pemilik,180000,per kg,8.0,Normal,False,False,1440000
+P017,Freon R22 Greencool Tabung,Freon R22,Greencool,Freon,Standar,Tabung,per tabung,150000,0.9,kg,asumsi_tim,166667,per kg,10.0,Normal,True,False,1500000
+P018,Freon R32 Chemours Can,Freon R32,Chemours,Freon,Standar,Can,per can,1800000,9.0,kg,asumsi_tim,200000,per kg,0.0,Habis,True,False,0
+P019,Freon R32 Chemours Ecer,Freon R32,Chemours,Freon,Standar,Ecer,per kg,195000,1.0,kg,pemilik,195000,per kg,0.0,Habis,False,False,0
+P020,Freon R32 Ecer 1,Freon R32,Tanpa merek,Freon,Standar,Ecer,per kg,195000,1.0,kg,pemilik,195000,per kg,5.0,Rendah,False,True,975000
+P021,Freon R32 Ecer 2,Freon R32,Tanpa merek,Freon,Standar,Ecer,per kg,195000,1.0,kg,pemilik,195000,per kg,0.0,Habis,False,True,0
+P022,Freon R32 Greencool Tabung,Freon R32,Greencool,Freon,Standar,Tabung,per tabung,190000,0.9,kg,asumsi_tim,211111,per kg,10.0,Normal,True,False,1900000
+P023,Freon R404a Can,Freon R404a,Tanpa merek,Freon,Standar,Can,per can,1750000,10.9,kg,asumsi_tim,160550,per kg,2.0,Normal,True,False,3500000
+P024,Freon R404a Ecer,Freon R404a,Tanpa merek,Freon,Standar,Ecer,per kg,180000,1.0,kg,pemilik,180000,per kg,3.5,Normal,False,False,630000
+P031,Freon R134a Kaleng,Freon R134a,Tanpa merek,Freon Kaleng,Standar,Kaleng,per kaleng,45000,0.45,kg,asumsi_tim,100000,per kg,6.0,Normal,True,False,270000
+P033,Kabel NYM Supreme 2x1.5,Kabel NYM,Supreme,Kabel Power,2x1.5,Tidak berlaku,per meter,18000,1.0,m,pemilik,18000,per meter,11.0,Normal,False,False,198000
+P034,Kabel NYM Supreme 2x2.5,Kabel NYM,Supreme,Kabel Power,2x2.5,Tidak berlaku,per meter,17000,1.0,m,pemilik,17000,per meter,4.0,Rendah,False,False,68000
+P035,Kabel NYM Supreme 3x1.5,Kabel NYM,Supreme,Kabel Power,3x1.5,Tidak berlaku,per meter,24000,1.0,m,pemilik,24000,per meter,11.0,Normal,False,False,264000
+P036,Freon R134a Klea Kaleng,Freon R134a,Klea,Freon Kaleng,Standar,Kaleng,per kaleng,65000,0.45,kg,asumsi_tim,144444,per kg,29.0,Normal,True,False,1885000
+P041,Pipa AC tembaga Saeki 1/4 + 3/8,Pipa AC tembaga,Saeki,Pipa AC,1/4 + 3/8,Tidak berlaku,per meter,98000,1.0,m,pemilik,98000,per meter,21.0,Normal,False,False,2058000
+P042,Pipa AC tembaga Semko 1/4 + 3/8,Pipa AC tembaga,Semko,Pipa AC,1/4 + 3/8,Tidak berlaku,per meter,68000,1.0,m,pemilik,68000,per meter,0.0,Habis,False,False,0

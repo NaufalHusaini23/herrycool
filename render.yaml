@@ -1,0 +1,51 @@
+# Konfigurasi Render (Blueprint). Hanya nama variabel yang ditulis di sini; nilai rahasia diisi
+# di dashboard Render (sync: false) dan TIDAK boleh ditulis di repositori.
+services:
+  - type: web
+    name: herrycool-chatbot
+    runtime: python
+    plan: free
+    rootDir: apps/chatbot
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: API_TOKEN
+        sync: false        # sama dengan API_TOKEN backend
+      - key: SYNC_TOKEN
+        sync: false        # sama dengan SYNC_TOKEN backend
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "300"
+      - key: ENABLE_DEMO
+        value: "0"
+
+  - type: web
+    name: herrycool-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install --workspace apps/backend
+    startCommand: npm start --workspace apps/backend
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: FASTAPI_URL
+        sync: false        # alamat layanan chatbot di Render, mis. https://herrycool-chatbot.onrender.com
+      - key: API_TOKEN
+        sync: false
+      - key: SYNC_TOKEN
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OWNER_USERNAME
+        value: pemilik
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false        # alamat website di Vercel, mis. https://herrycool.vercel.app
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false        # opsional

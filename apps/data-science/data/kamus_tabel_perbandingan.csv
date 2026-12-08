@@ -1,0 +1,11 @@
+kolom,keterangan
+nama_produk,Nama produk umum (kunci ke produk_umum)
+jenis_informasi,Jenis produk (semua merek) atau merek pembanding
+merek,"Merek pembanding, atau 'Semua merek' untuk acuan jenis"
+atribut,Atribut yang dibandingkan
+nilai,Nilai atribut sesuai sumber
+satuan,Satuan nilai
+sumber,Nama dokumen atau halaman sumber
+url,Tautan sumber
+tanggal_akses,Tanggal sumber dibuka
+tingkat_sumber,"A: sumber resmi (produsen, standar, database rujukan); B: salinan pihak ketiga atau sumber sekunder; C: listing marketplace (klaim penjual, bukan fakta)"

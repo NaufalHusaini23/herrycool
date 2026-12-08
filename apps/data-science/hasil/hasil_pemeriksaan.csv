@@ -1,0 +1,12 @@
+pemeriksaan,hasil,rincian
+"22 produk, id sama dengan sumber",LULUS,
+harga dan stok sama dengan sumber,LULUS,
+jumlah Habis di analisis = hitung ulang,LULUS,7 habis
+jumlah per status menjumlah ke 22,LULUS,
+total nilai persediaan sama dengan hitung ulang,LULUS,"Rp19,202,000"
+angka per kg pada Q3 berasal dari data,LULUS,
+semua pengganti punya stok > 0,LULUS,
+harga dan stok sama dengan data awal aplikasi,LULUS,
+tidak ada kolom sintetis di data bersih,LULUS,
+lima pertanyaan terjawab,LULUS,
+keterbatasan tertulis,LULUS,

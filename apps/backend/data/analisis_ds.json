@@ -1,0 +1,254 @@
+{
+ "dibuat": "2026-12-06",
+ "pertanyaan": [
+  {
+   "id": "Q1",
+   "pertanyaan": "Berapa produk yang habis atau menipis, dan kategori mana yang paling terdampak?",
+   "jawaban": "Dari 22 produk, 7 habis dan 2 menipis (41% perlu perhatian). Kategori paling terdampak: Pipa AC (50% produknya habis atau menipis).",
+   "tabel": [
+    {
+     "kategori": "Freon",
+     "Normal": 8,
+     "Rendah": 1,
+     "Habis": 6,
+     "total": 15,
+     "persen_bermasalah": 47
+    },
+    {
+     "kategori": "Freon Kaleng",
+     "Normal": 2,
+     "Rendah": 0,
+     "Habis": 0,
+     "total": 2,
+     "persen_bermasalah": 0
+    },
+    {
+     "kategori": "Kabel Power",
+     "Normal": 2,
+     "Rendah": 1,
+     "Habis": 0,
+     "total": 3,
+     "persen_bermasalah": 33
+    },
+    {
+     "kategori": "Pipa AC",
+     "Normal": 1,
+     "Rendah": 0,
+     "Habis": 1,
+     "total": 2,
+     "persen_bermasalah": 50
+    }
+   ]
+  },
+  {
+   "id": "Q2",
+   "pertanyaan": "Dari produk yang habis, mana yang masih punya pengganti yang ada stoknya?",
+   "jawaban": "7 produk habis. Semuanya punya pengganti yang masih ada stok.",
+   "tabel": [
+    {
+     "id": "P011",
+     "produk_habis": "Freon R11 Can",
+     "jumlah_pengganti": 1,
+     "pengganti": "Freon R11 Ecer"
+    },
+    {
+     "id": "P013",
+     "produk_habis": "Freon R134a Chemours Can",
+     "jumlah_pengganti": 4,
+     "pengganti": "Freon R134a Ecer; Freon R134a Jincool Kaleng; Freon R134a Kaleng; Freon R134a Klea Kaleng"
+    },
+    {
+     "id": "P015",
+     "produk_habis": "Freon R22 Chemours Can",
+     "jumlah_pengganti": 2,
+     "pengganti": "Freon R22 Ecer; Freon R22 Greencool Tabung"
+    },
+    {
+     "id": "P018",
+     "produk_habis": "Freon R32 Chemours Can",
+     "jumlah_pengganti": 2,
+     "pengganti": "Freon R32 Ecer 1; Freon R32 Greencool Tabung"
+    },
+    {
+     "id": "P019",
+     "produk_habis": "Freon R32 Chemours Ecer",
+     "jumlah_pengganti": 2,
+     "pengganti": "Freon R32 Ecer 1; Freon R32 Greencool Tabung"
+    },
+    {
+     "id": "P021",
+     "produk_habis": "Freon R32 Ecer 2",
+     "jumlah_pengganti": 2,
+     "pengganti": "Freon R32 Ecer 1; Freon R32 Greencool Tabung"
+    },
+    {
+     "id": "P042",
+     "produk_habis": "Pipa AC tembaga Semko 1/4 + 3/8",
+     "jumlah_pengganti": 1,
+     "pengganti": "Pipa AC tembaga Saeki 1/4 + 3/8"
+    }
+   ],
+   "catatan": "Pengganti = jenis sama dan stok > 0 (aturan tim DS). Pengganti bisa beda kemasan, jadi harga tidak langsung sebanding."
+  },
+  {
+   "id": "Q3",
+   "pertanyaan": "Untuk setiap jenis freon, kemasan mana yang paling hemat per kg?",
+   "jawaban": "Harga per kg berbeda jauh antar kemasan pada jenis yang sama. Selisih terbesar ada di Freon R134a: Rp100.000/kg (Freon R134a Kaleng) sampai Rp191.111/kg (Freon R134a Jincool Kaleng), selisih 91%. Ini perkiraan karena ukuran kemasan non-ecer masih asumsi tim.",
+   "tabel": [
+    {
+     "jenis": "Freon R11",
+     "termurah_per_kg": 59828,
+     "kemasan_termurah": "Freon R11 Can",
+     "termahal_per_kg": 60000,
+     "kemasan_termahal": "Freon R11 Ecer",
+     "selisih_persen": 0,
+     "memakai_ukuran_asumsi": true
+    },
+    {
+     "jenis": "Freon R134a",
+     "termurah_per_kg": 100000,
+     "kemasan_termurah": "Freon R134a Kaleng",
+     "termahal_per_kg": 191111,
+     "kemasan_termahal": "Freon R134a Jincool Kaleng",
+     "selisih_persen": 91,
+     "memakai_ukuran_asumsi": true
+    },
+    {
+     "jenis": "Freon R22",
+     "termurah_per_kg": 143382,
+     "kemasan_termurah": "Freon R22 Chemours Can",
+     "termahal_per_kg": 180000,
+     "kemasan_termahal": "Freon R22 Ecer",
+     "selisih_persen": 26,
+     "memakai_ukuran_asumsi": true
+    },
+    {
+     "jenis": "Freon R32",
+     "termurah_per_kg": 195000,
+     "kemasan_termurah": "Freon R32 Chemours Ecer",
+     "termahal_per_kg": 211111,
+     "kemasan_termahal": "Freon R32 Greencool Tabung",
+     "selisih_persen": 8,
+     "memakai_ukuran_asumsi": true
+    },
+    {
+     "jenis": "Freon R404a",
+     "termurah_per_kg": 160550,
+     "kemasan_termurah": "Freon R404a Can",
+     "termahal_per_kg": 180000,
+     "kemasan_termahal": "Freon R404a Ecer",
+     "selisih_persen": 12,
+     "memakai_ukuran_asumsi": true
+    }
+   ],
+   "catatan": "Ukuran kemasan non-ecer = asumsi tim (belum dikonfirmasi pemilik). Hanya ecer 1 kg yang dari pemilik."
+  },
+  {
+   "id": "Q4",
+   "pertanyaan": "Berapa perkiraan nilai persediaan, dan jenis apa yang menyimpan nilai terbesar?",
+   "jawaban": "Perkiraan nilai persediaan Rp19.202.000 (harga jual x stok). Terbesar: Freon R134a (31.9% dari total).",
+   "tabel": [
+    {
+     "jenis": "Freon R134a",
+     "produk": 5,
+     "nilai": 6129000,
+     "persen": 31.9
+    },
+    {
+     "jenis": "Freon R404a",
+     "produk": 2,
+     "nilai": 4130000,
+     "persen": 21.5
+    },
+    {
+     "jenis": "Freon R22",
+     "produk": 3,
+     "nilai": 2940000,
+     "persen": 15.3
+    },
+    {
+     "jenis": "Freon R32",
+     "produk": 5,
+     "nilai": 2875000,
+     "persen": 15.0
+    },
+    {
+     "jenis": "Pipa AC tembaga",
+     "produk": 2,
+     "nilai": 2058000,
+     "persen": 10.7
+    },
+    {
+     "jenis": "Freon R11",
+     "produk": 2,
+     "nilai": 540000,
+     "persen": 2.8
+    },
+    {
+     "jenis": "Kabel NYM",
+     "produk": 3,
+     "nilai": 530000,
+     "persen": 2.8
+    }
+   ],
+   "catatan": "Nilai dihitung dari harga jual, bukan modal. Stok sudah dalam satuan yang sama dengan harga (kg, can, kaleng, meter)."
+  },
+  {
+   "id": "Q5",
+   "pertanyaan": "Seberapa besar selisih harga antarmerek pada jenis yang sama?",
+   "jawaban": "Pada jenis, kemasan, dan satuan yang sama, selisih harga antarmerek terbesar: Freon R134a (Kaleng) Tanpa merek Rp45.000 lawan Jincool Rp86.000, selisih 91%. Data tidak memuat kualitas, jadi selisih harga bukan penilaian mutu.",
+   "tabel": [
+    {
+     "jenis": "Freon R134a",
+     "kemasan": "Kaleng",
+     "satuan": "per kaleng",
+     "merek_termurah": "Tanpa merek",
+     "harga_termurah": 45000,
+     "merek_termahal": "Jincool",
+     "harga_termahal": 86000,
+     "selisih_persen": 91
+    },
+    {
+     "jenis": "Pipa AC tembaga",
+     "kemasan": "Tidak berlaku",
+     "satuan": "per meter",
+     "merek_termurah": "Semko",
+     "harga_termurah": 68000,
+     "merek_termahal": "Saeki",
+     "harga_termahal": 98000,
+     "selisih_persen": 44
+    }
+   ],
+   "catatan": "Hanya membandingkan harga. Tidak ada data kualitas merek."
+  }
+ ],
+ "rekomendasi": [
+  {
+   "judul": "Cek dulu barang yang sudah habis",
+   "isi": "7 produk habis: Freon R11 Can, Freon R134a Chemours Can, Freon R22 Chemours Can, Freon R32 Chemours Can, Freon R32 Chemours Ecer, Freon R32 Ecer 2, Pipa AC tembaga Semko 1/4 + 3/8. Putuskan mana yang perlu dipesan ulang.",
+   "dasar": "Q1, Q2"
+  },
+  {
+   "judul": "Pantau barang yang menipis",
+   "isi": "Menipis: Freon R32 Ecer 1, Kabel NYM Supreme 2x2.5. Isi batas \"menipis\" tiap produk di menu Kelola produk supaya peringatan sesuai kebiasaan toko.",
+   "dasar": "Q1"
+  },
+  {
+   "judul": "Konfirmasi isi kemasan",
+   "isi": "Perbandingan harga per kg memakai ukuran kemasan perkiraan tim. Mohon konfirmasi isi can, tabung, dan kaleng yang dijual supaya perbandingan akurat.",
+   "dasar": "Q3"
+  },
+  {
+   "judul": "Periksa pencatatan Freon R32 ecer",
+   "isi": "Freon R32 Ecer 1 dan Ecer 2 sama persis (merek, kemasan, harga). Pastikan keduanya memang barang berbeda di kasir, bukan satu barang yang tercatat dua kali.",
+   "dasar": "Penilaian data"
+  }
+ ],
+ "keterbatasan": [
+  "Hanya 22 produk dan satu gambaran stok (satu waktu). Tidak ada riwayat penjualan, jadi tidak ada ramalan permintaan atau prediksi kehabisan stok.",
+  "Ukuran kemasan can, tabung, dan kaleng adalah asumsi tim, bukan data pemilik.",
+  "Batas stok menipis tidak ada di data kasir. Status Menipis hanya untuk dua produk dan aturannya belum diketahui.",
+  "Nilai persediaan memakai harga jual, bukan modal."
+ ],
+ "sumber_data": "Data POS Herry Cool yang dibersihkan tim Data Science (katalog_toko, stok_toko, pengganti_stok_habis, tabel_perbandingan)"
+}

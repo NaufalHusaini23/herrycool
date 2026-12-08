@@ -1,0 +1,30 @@
+kolom,peran,keterangan
+id_produk,id,Kunci. Toko: P###. Pembanding: C####
+sisi,metadata,toko atau pembanding
+asal_baris,metadata,"toko_pemilik_dan_sintetis (nama, merek, kemasan, harga dari POS; kolom rincian sintetis) atau pembanding_sintetis (seluruh baris sintetis)"
+split,metadata,"Pembanding: latih, validasi, uji (dibagi per kombinasi jenis dan merek). Toko: tidak_dibagi"
+nama_standar,teks,Nama yang diseragamkan. Pembanding bukan SKU nyata
+jenis_produk,atribut,Salah satu dari 7 jenis. Dasar pencocokan pembanding
+merek,atribut,Merek; Tanpa merek bila tidak tertulis
+kategori_baku,atribut,Kategori produk
+varian,atribut,Standar atau Kemurnian tinggi (freon); ukuran kabel; set pipa
+kemasan,atribut,"Ecer, Can, Tabung, Kaleng, atau Tidak berlaku"
+satuan_harga,atribut,Satuan harga_jual_rp
+harga_jual_rp,atribut,Harga dalam rupiah. Toko: data pemilik. Pembanding: sintetis
+ukuran_kemasan,tampilan,Ukuran dalam teks
+ukuran_numerik,atribut,"Ukuran angka: kg untuk freon, meter untuk kabel dan pipa"
+satuan_ukuran,atribut,kg atau m
+ukuran_asal,metadata,"pemilik, asumsi_tim (ukuran toko non-ecer ditebak tim), atau sintetis"
+harga_per_satuan_rp,turunan,harga_jual_rp dibagi ukuran; per kg atau per meter
+satuan_standar,turunan,per kg atau per meter
+material_utama,tampilan,Ditentukan penuh oleh jenis_produk. Bukan fitur
+spesifikasi_teknis,tampilan,"Freon: GWP, ODP, titik didih, keselamatan sama dengan tabel terverifikasi. Kabel dan pipa: pengetahuan umum, belum dicocokkan datasheet"
+pemakaian_umum,tampilan,Ditentukan penuh oleh jenis_produk. Bukan fitur
+skor_ketahanan,tampilan,Estimasi sintetis 1 sampai 10. Bukan penilaian kualitas merek dan bukan target
+skor_kemudahan_pakai,tampilan,Sama seperti skor_ketahanan
+skor_keamanan,tampilan,Sama seperti skor_ketahanan
+skor_ramah_lingkungan,tampilan,Sama seperti skor_ketahanan
+kelebihan,tampilan,"Kalimat templat (17 kalimat unik). Bahan untuk AI generatif, bukan data latih teks"
+kekurangan,tampilan,Kalimat templat (18 kalimat unik)
+cocok_untuk,tampilan,Kalimat templat (18 kalimat unik)
+kelas_harga,turunan,"murah, menengah, atau mahal terhadap median kelompok sejenis. Turunan harga, jangan jadi target bila harga fitur"

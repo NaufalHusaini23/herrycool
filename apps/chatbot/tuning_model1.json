@@ -1,0 +1,741 @@
+{
+ "sebaran_latih": {
+  "Di luar cakupan": 210,
+  "Freon R134a": 123,
+  "Freon R32": 123,
+  "Freon R22": 82,
+  "Kabel NYM": 82,
+  "Freon R404a": 41,
+  "Pipa AC tembaga": 41,
+  "Freon R11": 40
+ },
+ "rasio_maks_min": 5.25,
+ "awal_cv": {
+  "A": [
+   0.5767,
+   0.8235
+  ],
+  "B": [
+   0.5387,
+   0.7507
+  ]
+ },
+ "ringkas": {
+  "A/tanpa": {
+   "model": "A",
+   "seimbang": "tanpa",
+   "ngram": [
+    1,
+    5
+   ],
+   "param": {
+    "C": 100
+   },
+   "cv_f1": 0.5833,
+   "cv_acc": 0.8302
+  },
+  "A/class_weight": {
+   "model": "A",
+   "seimbang": "class_weight",
+   "ngram": [
+    2,
+    4
+   ],
+   "param": {
+    "C": 5,
+    "class_weight": "balanced"
+   },
+   "cv_f1": 0.5816,
+   "cv_acc": 0.8302
+  },
+  "B/tanpa": {
+   "model": "B",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     256
+    ],
+    "alpha": 0.01
+   },
+   "cv_f1": 0.5494,
+   "cv_acc": 0.7736
+  },
+  "B/oversample": {
+   "model": "B",
+   "seimbang": "oversample",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     256
+    ],
+    "alpha": 0.01
+   },
+   "cv_f1": 0.5655,
+   "cv_acc": 0.7722
+  }
+ },
+ "uji_akhir": {
+  "A": {
+   "konfigurasi": {
+    "model": "A",
+    "seimbang": "tanpa",
+    "ngram": [
+     1,
+     5
+    ],
+    "param": {
+     "C": 100
+    },
+    "cv_f1": 0.5833,
+    "cv_acc": 0.8302
+   },
+   "uji_f1": 1.0,
+   "uji_acc": 1.0,
+   "asli_f1": 1.0,
+   "asli_acc": 1.0
+  },
+  "B": {
+   "konfigurasi": {
+    "model": "B",
+    "seimbang": "oversample",
+    "ngram": [
+     2,
+     5
+    ],
+    "param": {
+     "hidden_layer_sizes": [
+      256
+     ],
+     "alpha": 0.01
+    },
+    "cv_f1": 0.5655,
+    "cv_acc": 0.7722
+   },
+   "uji_f1": 0.9954,
+   "uji_acc": 0.9958,
+   "asli_f1": 1.0,
+   "asli_acc": 1.0
+  }
+ },
+ "semua": [
+  {
+   "model": "A",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    4
+   ],
+   "param": {
+    "C": 1
+   },
+   "cv_f1": 0.5752,
+   "cv_acc": 0.8208
+  },
+  {
+   "model": "A",
+   "seimbang": "class_weight",
+   "ngram": [
+    2,
+    4
+   ],
+   "param": {
+    "C": 1,
+    "class_weight": "balanced"
+   },
+   "cv_f1": 0.5807,
+   "cv_acc": 0.8288
+  },
+  {
+   "model": "A",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    4
+   ],
+   "param": {
+    "C": 5
+   },
+   "cv_f1": 0.5814,
+   "cv_acc": 0.8302
+  },
+  {
+   "model": "A",
+   "seimbang": "class_weight",
+   "ngram": [
+    2,
+    4
+   ],
+   "param": {
+    "C": 5,
+    "class_weight": "balanced"
+   },
+   "cv_f1": 0.5816,
+   "cv_acc": 0.8302
+  },
+  {
+   "model": "A",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    4
+   ],
+   "param": {
+    "C": 20
+   },
+   "cv_f1": 0.5803,
+   "cv_acc": 0.8302
+  },
+  {
+   "model": "A",
+   "seimbang": "class_weight",
+   "ngram": [
+    2,
+    4
+   ],
+   "param": {
+    "C": 20,
+    "class_weight": "balanced"
+   },
+   "cv_f1": 0.5814,
+   "cv_acc": 0.8302
+  },
+  {
+   "model": "A",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    4
+   ],
+   "param": {
+    "C": 100
+   },
+   "cv_f1": 0.5808,
+   "cv_acc": 0.8302
+  },
+  {
+   "model": "A",
+   "seimbang": "class_weight",
+   "ngram": [
+    2,
+    4
+   ],
+   "param": {
+    "C": 100,
+    "class_weight": "balanced"
+   },
+   "cv_f1": 0.5814,
+   "cv_acc": 0.8302
+  },
+  {
+   "model": "A",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "C": 1
+   },
+   "cv_f1": 0.5757,
+   "cv_acc": 0.8181
+  },
+  {
+   "model": "A",
+   "seimbang": "class_weight",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "C": 1,
+    "class_weight": "balanced"
+   },
+   "cv_f1": 0.575,
+   "cv_acc": 0.8221
+  },
+  {
+   "model": "A",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "C": 5
+   },
+   "cv_f1": 0.5815,
+   "cv_acc": 0.8275
+  },
+  {
+   "model": "A",
+   "seimbang": "class_weight",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "C": 5,
+    "class_weight": "balanced"
+   },
+   "cv_f1": 0.5757,
+   "cv_acc": 0.8221
+  },
+  {
+   "model": "A",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "C": 20
+   },
+   "cv_f1": 0.5801,
+   "cv_acc": 0.8302
+  },
+  {
+   "model": "A",
+   "seimbang": "class_weight",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "C": 20,
+    "class_weight": "balanced"
+   },
+   "cv_f1": 0.5767,
+   "cv_acc": 0.8235
+  },
+  {
+   "model": "A",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "C": 100
+   },
+   "cv_f1": 0.575,
+   "cv_acc": 0.8235
+  },
+  {
+   "model": "A",
+   "seimbang": "class_weight",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "C": 100,
+    "class_weight": "balanced"
+   },
+   "cv_f1": 0.5801,
+   "cv_acc": 0.8235
+  },
+  {
+   "model": "B",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     64
+    ],
+    "alpha": 0.0001
+   },
+   "cv_f1": 0.5318,
+   "cv_acc": 0.7453
+  },
+  {
+   "model": "B",
+   "seimbang": "oversample",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     64
+    ],
+    "alpha": 0.0001
+   },
+   "cv_f1": 0.5434,
+   "cv_acc": 0.7291
+  },
+  {
+   "model": "B",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     64
+    ],
+    "alpha": 0.001
+   },
+   "cv_f1": 0.5323,
+   "cv_acc": 0.7466
+  },
+  {
+   "model": "B",
+   "seimbang": "oversample",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     64
+    ],
+    "alpha": 0.001
+   },
+   "cv_f1": 0.543,
+   "cv_acc": 0.7278
+  },
+  {
+   "model": "B",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     64
+    ],
+    "alpha": 0.01
+   },
+   "cv_f1": 0.5387,
+   "cv_acc": 0.752
+  },
+  {
+   "model": "B",
+   "seimbang": "oversample",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     64
+    ],
+    "alpha": 0.01
+   },
+   "cv_f1": 0.5532,
+   "cv_acc": 0.7439
+  },
+  {
+   "model": "B",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     128
+    ],
+    "alpha": 0.0001
+   },
+   "cv_f1": 0.5361,
+   "cv_acc": 0.7493
+  },
+  {
+   "model": "B",
+   "seimbang": "oversample",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     128
+    ],
+    "alpha": 0.0001
+   },
+   "cv_f1": 0.545,
+   "cv_acc": 0.7332
+  },
+  {
+   "model": "B",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     128
+    ],
+    "alpha": 0.001
+   },
+   "cv_f1": 0.5387,
+   "cv_acc": 0.7507
+  },
+  {
+   "model": "B",
+   "seimbang": "oversample",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     128
+    ],
+    "alpha": 0.001
+   },
+   "cv_f1": 0.5482,
+   "cv_acc": 0.7358
+  },
+  {
+   "model": "B",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     128
+    ],
+    "alpha": 0.01
+   },
+   "cv_f1": 0.5486,
+   "cv_acc": 0.7709
+  },
+  {
+   "model": "B",
+   "seimbang": "oversample",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     128
+    ],
+    "alpha": 0.01
+   },
+   "cv_f1": 0.5602,
+   "cv_acc": 0.752
+  },
+  {
+   "model": "B",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     256
+    ],
+    "alpha": 0.0001
+   },
+   "cv_f1": 0.5385,
+   "cv_acc": 0.7574
+  },
+  {
+   "model": "B",
+   "seimbang": "oversample",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     256
+    ],
+    "alpha": 0.0001
+   },
+   "cv_f1": 0.554,
+   "cv_acc": 0.7588
+  },
+  {
+   "model": "B",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     256
+    ],
+    "alpha": 0.001
+   },
+   "cv_f1": 0.541,
+   "cv_acc": 0.7601
+  },
+  {
+   "model": "B",
+   "seimbang": "oversample",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     256
+    ],
+    "alpha": 0.001
+   },
+   "cv_f1": 0.5519,
+   "cv_acc": 0.7466
+  },
+  {
+   "model": "B",
+   "seimbang": "tanpa",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     256
+    ],
+    "alpha": 0.01
+   },
+   "cv_f1": 0.5494,
+   "cv_acc": 0.7736
+  },
+  {
+   "model": "B",
+   "seimbang": "oversample",
+   "ngram": [
+    2,
+    5
+   ],
+   "param": {
+    "hidden_layer_sizes": [
+     256
+    ],
+    "alpha": 0.01
+   },
+   "cv_f1": 0.5655,
+   "cv_acc": 0.7722
+  },
+  {
+   "model": "A",
+   "seimbang": "tanpa",
+   "ngram": [
+    1,
+    5
+   ],
+   "param": {
+    "C": 1
+   },
+   "cv_f1": 0.5753,
+   "cv_acc": 0.8181
+  },
+  {
+   "model": "A",
+   "seimbang": "class_weight",
+   "ngram": [
+    1,
+    5
+   ],
+   "param": {
+    "C": 1,
+    "class_weight": "balanced"
+   },
+   "cv_f1": 0.5794,
+   "cv_acc": 0.8275
+  },
+  {
+   "model": "A",
+   "seimbang": "tanpa",
+   "ngram": [
+    1,
+    5
+   ],
+   "param": {
+    "C": 5
+   },
+   "cv_f1": 0.582,
+   "cv_acc": 0.8275
+  },
+  {
+   "model": "A",
+   "seimbang": "class_weight",
+   "ngram": [
+    1,
+    5
+   ],
+   "param": {
+    "C": 5,
+    "class_weight": "balanced"
+   },
+   "cv_f1": 0.5814,
+   "cv_acc": 0.8302
+  },
+  {
+   "model": "A",
+   "seimbang": "tanpa",
+   "ngram": [
+    1,
+    5
+   ],
+   "param": {
+    "C": 20
+   },
+   "cv_f1": 0.5808,
+   "cv_acc": 0.8302
+  },
+  {
+   "model": "A",
+   "seimbang": "class_weight",
+   "ngram": [
+    1,
+    5
+   ],
+   "param": {
+    "C": 20,
+    "class_weight": "balanced"
+   },
+   "cv_f1": 0.581,
+   "cv_acc": 0.8302
+  },
+  {
+   "model": "A",
+   "seimbang": "tanpa",
+   "ngram": [
+    1,
+    5
+   ],
+   "param": {
+    "C": 100
+   },
+   "cv_f1": 0.5833,
+   "cv_acc": 0.8302
+  },
+  {
+   "model": "A",
+   "seimbang": "class_weight",
+   "ngram": [
+    1,
+    5
+   ],
+   "param": {
+    "C": 100,
+    "class_weight": "balanced"
+   },
+   "cv_f1": 0.5812,
+   "cv_acc": 0.8302
+  }
+ ]
+}

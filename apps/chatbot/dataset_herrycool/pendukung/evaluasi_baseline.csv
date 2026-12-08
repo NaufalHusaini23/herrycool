@@ -1,0 +1,7 @@
+evaluasi,jumlah_teks,akurasi,f1_macro
+Holdout: seluruh uji,474,0.956,0.956
+Holdout: teks asli POS,16,0.875,0.865
+Holdout: teks sintetis,458,0.959,0.959
+"Holdout: uji ketat (kemiripan < 0,8)",374,0.957,0.958
+"Validasi silang per item, teks asli POS, dengan sintetis",42,0.929,0.92
+"Validasi silang per item, teks asli POS, tanpa sintetis",42,0.857,0.759

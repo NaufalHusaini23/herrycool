@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Public Sans", system-ui, sans-serif;
+
+  --color-tinta: #0d2b3a;
+  --color-tinta-2: #1f4358;
+  --color-embun: #edf3f5;
+  --color-kertas: #ffffff;
+  --color-baja: #5a7080;
+  --color-garis: #cfdce2;
+  --color-tembaga: #b8672a;
+  --color-tembaga-tua: #8f4c1c;
+  --color-aman: #1f7a4d;
+  --color-aman-muda: #e1f2e9;
+  --color-rendah: #8a5d00;
+  --color-rendah-muda: #fbefcf;
+  --color-habis: #a8261c;
+  --color-habis-muda: #fbe4e1;
+  /* nama lain yang dipakai halaman kelola toko */
+  --color-biru: #0d2b3a;
+  --color-biru-tua: #1f4358;
+  --color-biru-muda: #e1ebef;
+  --color-latar: #edf3f5;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-embun);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+}
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.005em; line-height: 1.1; }
+
+:focus-visible { outline: 3px solid var(--color-tembaga); outline-offset: 2px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Kerangka saat memuat */
+@keyframes kedip { 0%,100% { opacity: .55 } 50% { opacity: .95 } }
+.kerangka { background: var(--color-garis); border-radius: 6px; animation: kedip 1.4s ease-in-out infinite; }
+
+.kartu { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.kartu:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -10px rgba(13,43,58,.35); }
+@media (max-width: 639px) { body.ada-menu-bawah { padding-bottom: 4.5rem; } }
+
+dialog { margin: auto; padding: 0; border: 0; border-radius: 12px; max-width: min(32rem, calc(100vw - 1.5rem)); width: 100%; color: var(--color-tinta); box-shadow: 0 20px 50px -12px rgba(0,0,0,.35); }
+dialog::backdrop { background: rgba(13, 43, 58, .55); }

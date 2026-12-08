@@ -1,0 +1,15 @@
+kolom,ada_di,keterangan
+id_teks,model 1 dan semua metadata,Kunci baris. Bukan fitur
+teks,model 1,"Fitur: teks nama produk toko apa adanya (huruf besar kecil, kurung, dan typo tidak diubah)"
+label_cakupan,model 1,Target: 7 jenis dalam cakupan perbandingan atau Di luar cakupan (8 kelas)
+label_jenis_produk,model 1,"Target: jenis produk rinci dari POS, termasuk jenis di luar cakupan"
+label_kategori,model 1,Target: kategori POS (Freon Kaleng digabung ke Freon)
+label_merek,model 1,Target: merek yang tertulis di teks menurut kamus merek; Tanpa merek bila tidak tertulis
+label_kemasan,model 1,"Target: Ecer, Can, Kaleng, atau Tabung bila tertulis; Tidak tertulis untuk freon tanpa kata kemasan; Tidak berlaku untuk jenis selain freon dan gas"
+jenis_data,metadata_model1_validasi.csv dan metadata_pasangan.csv,asli (nama persis dari POS Herry Cool) atau sintetis (dibuat otomatis dari nama POS)
+id_produk_asal,metadata_model1_validasi.csv dan metadata_pasangan.csv,Item POS asal teks (P###). Grup pada GroupKFold agar tidak bocor
+fold,metadata_model1_validasi.csv dan metadata_pasangan.csv,Lipatan validasi silang per item (0 sampai 4)
+split,metadata_model1_validasi.csv,latih atau uji
+cara_pembuatan,metadata_model1_validasi.csv,Teknik pembuatan teks sintetis; tanda - untuk teks asli. Bukan fitur
+kemiripan_maks_ke_latih,metadata_model1_uji_ketat.csv (hanya uji),Kemiripan kosinus TF-IDF karakter ke teks latih terdekat. Hanya evaluasi
+uji_ketat,metadata_model1_uji_ketat.csv (hanya uji),"True jika kemiripan ke data latih di bawah 0,8. Hanya evaluasi"

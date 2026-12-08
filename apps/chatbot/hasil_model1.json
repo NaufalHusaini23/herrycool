@@ -1,0 +1,451 @@
+{
+ "terbaik": "B",
+ "ringkas": {
+  "A": {
+   "seluruh_uji": {
+    "n": 474,
+    "akurasi": 0.998,
+    "f1_macro": 0.999
+   },
+   "teks_asli_pos": {
+    "n": 16,
+    "akurasi": 1.0,
+    "f1_macro": 1.0
+   },
+   "teks_sintetis": {
+    "n": 458,
+    "akurasi": 0.998,
+    "f1_macro": 0.999
+   },
+   "uji_ketat": {
+    "n": 374,
+    "akurasi": 0.997,
+    "f1_macro": 0.998
+   },
+   "cv_asli_dengan_sintetis": {
+    "n": 42,
+    "akurasi": 1.0,
+    "f1_macro": 1.0
+   },
+   "cv_asli_tanpa_sintetis": {
+    "n": 42,
+    "akurasi": 0.881,
+    "f1_macro": 0.747
+   }
+  },
+  "B": {
+   "seluruh_uji": {
+    "n": 474,
+    "akurasi": 0.987,
+    "f1_macro": 0.987
+   },
+   "teks_asli_pos": {
+    "n": 16,
+    "akurasi": 1.0,
+    "f1_macro": 1.0
+   },
+   "teks_sintetis": {
+    "n": 458,
+    "akurasi": 0.987,
+    "f1_macro": 0.986
+   },
+   "uji_ketat": {
+    "n": 374,
+    "akurasi": 0.987,
+    "f1_macro": 0.987
+   },
+   "cv_asli_dengan_sintetis": {
+    "n": 42,
+    "akurasi": 1.0,
+    "f1_macro": 1.0
+   },
+   "cv_asli_tanpa_sintetis": {
+    "n": 42,
+    "akurasi": 0.905,
+    "f1_macro": 0.784
+   }
+  }
+ },
+ "detail": {
+  "A": {
+   "seluruh_uji": {
+    "n": 474,
+    "akurasi": 0.998,
+    "f1_macro": 0.999
+   },
+   "teks_asli_pos": {
+    "n": 16,
+    "akurasi": 1.0,
+    "f1_macro": 1.0
+   },
+   "teks_sintetis": {
+    "n": 458,
+    "akurasi": 0.998,
+    "f1_macro": 0.999
+   },
+   "uji_ketat": {
+    "n": 374,
+    "akurasi": 0.997,
+    "f1_macro": 0.998
+   },
+   "cv_asli_dengan_sintetis": {
+    "n": 42,
+    "akurasi": 1.0,
+    "f1_macro": 1.0
+   },
+   "cv_asli_tanpa_sintetis": {
+    "n": 42,
+    "akurasi": 0.881,
+    "f1_macro": 0.747
+   },
+   "laporan_kelas": {
+    "Di luar cakupan": {
+     "precision": 0.9905660377358491,
+     "recall": 1.0,
+     "f1-score": 0.995260663507109,
+     "support": 105.0
+    },
+    "Freon R11": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 41.0
+    },
+    "Freon R134a": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 82.0
+    },
+    "Freon R22": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 41.0
+    },
+    "Freon R32": {
+     "precision": 1.0,
+     "recall": 0.9878048780487805,
+     "f1-score": 0.9938650306748467,
+     "support": 82.0
+    },
+    "Freon R404a": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 41.0
+    },
+    "Kabel NYM": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 41.0
+    },
+    "Pipa AC tembaga": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 41.0
+    },
+    "accuracy": 0.9978902953586498,
+    "macro avg": {
+     "precision": 0.9988207547169812,
+     "recall": 0.9984756097560976,
+     "f1-score": 0.9986407117727445,
+     "support": 474.0
+    },
+    "weighted avg": {
+     "precision": 0.9979101982326248,
+     "recall": 0.9978902953586498,
+     "f1-score": 0.9978888231721178,
+     "support": 474.0
+    }
+   },
+   "matriks_kebingungan": {
+    "label": [
+     "Di luar cakupan",
+     "Freon R11",
+     "Freon R134a",
+     "Freon R22",
+     "Freon R32",
+     "Freon R404a",
+     "Kabel NYM",
+     "Pipa AC tembaga"
+    ],
+    "nilai": [
+     [
+      105,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      41,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      82,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      41,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      81,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      41,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      41,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      41
+     ]
+    ]
+   },
+   "salah_asli": []
+  },
+  "B": {
+   "seluruh_uji": {
+    "n": 474,
+    "akurasi": 0.987,
+    "f1_macro": 0.987
+   },
+   "teks_asli_pos": {
+    "n": 16,
+    "akurasi": 1.0,
+    "f1_macro": 1.0
+   },
+   "teks_sintetis": {
+    "n": 458,
+    "akurasi": 0.987,
+    "f1_macro": 0.986
+   },
+   "uji_ketat": {
+    "n": 374,
+    "akurasi": 0.987,
+    "f1_macro": 0.987
+   },
+   "cv_asli_dengan_sintetis": {
+    "n": 42,
+    "akurasi": 1.0,
+    "f1_macro": 1.0
+   },
+   "cv_asli_tanpa_sintetis": {
+    "n": 42,
+    "akurasi": 0.905,
+    "f1_macro": 0.784
+   },
+   "laporan_kelas": {
+    "Di luar cakupan": {
+     "precision": 0.9905660377358491,
+     "recall": 1.0,
+     "f1-score": 0.995260663507109,
+     "support": 105.0
+    },
+    "Freon R11": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 41.0
+    },
+    "Freon R134a": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 82.0
+    },
+    "Freon R22": {
+     "precision": 0.9069767441860465,
+     "recall": 0.9512195121951219,
+     "f1-score": 0.9285714285714286,
+     "support": 41.0
+    },
+    "Freon R32": {
+     "precision": 0.9873417721518988,
+     "recall": 0.9512195121951219,
+     "f1-score": 0.968944099378882,
+     "support": 82.0
+    },
+    "Freon R404a": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 41.0
+    },
+    "Kabel NYM": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 41.0
+    },
+    "Pipa AC tembaga": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1-score": 1.0,
+     "support": 41.0
+    },
+    "accuracy": 0.9873417721518988,
+    "macro avg": {
+     "precision": 0.9856105692592243,
+     "recall": 0.9878048780487805,
+     "f1-score": 0.9865970239321775,
+     "support": 474.0
+    },
+    "weighted avg": {
+     "precision": 0.987674062848835,
+     "recall": 0.9873417721518988,
+     "f1-score": 0.987399186474142,
+     "support": 474.0
+    }
+   },
+   "matriks_kebingungan": {
+    "label": [
+     "Di luar cakupan",
+     "Freon R11",
+     "Freon R134a",
+     "Freon R22",
+     "Freon R32",
+     "Freon R404a",
+     "Kabel NYM",
+     "Pipa AC tembaga"
+    ],
+    "nilai": [
+     [
+      105,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      41,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      82,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      39,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      4,
+      78,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      41,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      41,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      41
+     ]
+    ]
+   },
+   "salah_asli": []
+  }
+ }
+}

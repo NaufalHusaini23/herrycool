@@ -1,0 +1,19 @@
+{
+  "name": "herrycool",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Herry Cool: website katalog + backend + chatbot (monorepo)",
+  "workspaces": ["apps/web", "apps/backend"],
+  "scripts": {
+    "dev:web": "npm run dev -w apps/web",
+    "dev:backend": "npm start -w apps/backend",
+    "dev:chatbot": "cd apps/chatbot && python -m uvicorn api:app --port 8000",
+    "dev": "concurrently -n chatbot,backend,web -c yellow,cyan,green \"npm:dev:chatbot\" \"npm:dev:backend\" \"npm:dev:web\"",
+    "buat-env": "npm run buat-env -w apps/backend",
+    "build": "npm run build -w apps/web",
+    "test": "npm test -w apps/backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

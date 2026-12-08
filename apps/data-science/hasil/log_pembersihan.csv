@@ -1,0 +1,8 @@
+tindakan,tabel,baris_terdampak,alasan
+hapus kolom,katalog_toko,22,"15 kolom metadata, tampilan, atau bernilai sintetis tidak dipakai: sisi, asal_baris, split, ukuran_kemasan, material_utama, spesifikasi_teknis, pemakaian_umum, skor_ketahanan, skor_kemudahan_pakai, skor_keamanan, skor_ramah_lingkungan, kelebihan, kekurangan, cocok_untuk, kelas_harga"
+rapikan teks dan tipe,katalog_toko,22,spasi berlebih dibuang; harga dijadikan bilangan bulat
+gabung stok,katalog_toko + stok_toko,22,gabung satu-satu lewat id_produk (hasil assessing: id sama dan unik)
+tandai,katalog_toko,10,ukuran kemasan non-ecer adalah asumsi tim: kolom ukuran_asumsi=True
+tandai,katalog_toko,2,"Freon R32 Ecer 1 dan 2 sama persis: perlu_konfirmasi_pemilik=True, tidak dibuang"
+turunan,katalog_toko,22,"nilai_persediaan_rp = harga_jual_rp x stok (perkiraan nilai jual, bukan modal)"
+hapus baris,tabel_perbandingan,1,klaim marketplace (tingkat C) bukan fakta terverifikasi

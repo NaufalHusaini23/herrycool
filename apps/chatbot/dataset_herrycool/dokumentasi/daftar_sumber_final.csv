@@ -1,0 +1,40 @@
+data,sumber,url,tingkat_sumber,jumlah_baris,produk
+"data_latih_final, data_uji_final (jenis_data = asli)","Laporan produk POS Herry Cool, laporan-produk-2026-10-25.xlsx",-,-,42,42 teks nama produk dari 43 item POS (satu teks kembar)
+"data_latih_final, data_uji_final (jenis_data = sintetis)","Dibuat otomatis dari nama POS (merek, kemasan, kode, ukuran, urutan, noise, case, typo), SEED 42",-,-,1174,716 baris latih + 458 baris uji
+tabel_perbandingan,"A-Gas Afrika Selatan, R134a",https://www.agas.com/za/products-and-services/refrigerants/r134a/,A: sumber resmi,3,Freon R134a
+tabel_perbandingan,"A-Gas Afrika Selatan, R22",https://www.agas.com/za/products-and-services/refrigerants/r22/,A: sumber resmi,2,Freon R22
+tabel_perbandingan,"A-Gas Afrika Selatan, R404A",https://www.agas.com/za/products-and-services/refrigerants/r404a,A: sumber resmi,1,Freon R404a
+tabel_perbandingan,"A-Gas Australia, R32",https://www.agas.com/au/products-and-services/refrigerants/r32/,A: sumber resmi,1,Freon R32
+tabel_perbandingan,"A-Gas Inggris, R32",https://www.agas.com/uk/products-and-services/refrigerants/r32,A: sumber resmi,1,Freon R32
+tabel_perbandingan,"A-Gas Kanada, R32",https://www.agas.com/ca/products-services/refrigerant-products/r32/,A: sumber resmi,5,Freon R32
+tabel_perbandingan,"A-Gas Kanada, R404A",https://www.agas.com/ca/products-services/refrigerant-products/r404a/,A: sumber resmi,1,Freon R404a
+tabel_perbandingan,"A-Gas, lembar data keselamatan R32",https://www.agas.com/media/fzymrbal/r32-en-sds-2026.pdf,A: sumber resmi,1,Freon R32
+tabel_perbandingan,"Arkema, Forane 404A",https://www.Arkema.com/files/live/sites/fluorogases_forane/files/downloads/literature/forane-404a.pdf,A: sumber resmi,6,Freon R404a
+tabel_perbandingan,"BITZER, R11 dan refrigeran alternatif",https://bitzer.de/shared_media/html/a-540/en-GB/369851403369927947.html,A: sumber resmi,7,Freon R11
+tabel_perbandingan,"BITZER, kelompok keselamatan refrigeran",https://www.bitzer.de/shared_media/html/FAQs/en-GB/798738571798719115.html,A: sumber resmi,2,Freon R134a; Freon R22
+tabel_perbandingan,"BITZER, tabel refrigeran",https://bitzer.de/shared_media/html/a-540/en-GB/369852939369928459.html,A: sumber resmi,4,Freon R134a; Freon R22
+tabel_perbandingan,"BITZER, tabel refrigeran",https://bitzer.de/shared_media/html/a-540/en-GB/369887755369931531.html,A: sumber resmi,1,Freon R32
+tabel_perbandingan,"BITZER, tabel refrigeran",https://www.bitzer.de/shared_media/html/a-500-501/en-GB/701803147701835275.html,A: sumber resmi,8,Freon R134a; Freon R22
+tabel_perbandingan,"BITZER, tabel refrigeran R404A",https://bitzer.de/shared_media/html/a-540/en-GB/369886219369931019.html,A: sumber resmi,3,Freon R404a
+tabel_perbandingan,"Cambridge-Lee (Mueller Industries), listing produk distributor",https://gtsanders.com/Product/CPREFC,A: sumber resmi,3,Pipa AC tembaga
+tabel_perbandingan,"Daikin, informasi produk R32",https://www.Daikinchem.de/sites/default/files/pdf/Refrigerants/Daikin_R32_Product_Information_EN.pdf,A: sumber resmi,3,Freon R32
+tabel_perbandingan,"Engineering ToolBox, ASTM B280",https://engineeringtoolbox.com/copper-tube-astm-280-d_1084.html,A: sumber resmi,4,Pipa AC tembaga
+tabel_perbandingan,"Honeywell, Genetron product guide (salinan di rsd.net)",https://www.rsd.net/fx/pdf/suite/honeywell_genetron/Genetron_All_Products_Spec_Sheet.pdf,A: sumber resmi,7,Freon R134a; Freon R22; Freon R404a
+tabel_perbandingan,"Iowa DNR, daftar nama dagang refrigeran",https://www.iowadnr.gov/media/2354/download,A: sumber resmi,13,Freon R134a; Freon R32
+tabel_perbandingan,"Kabelindo, katalog kabel tegangan rendah",https://www.scribd.com/document/358972328/Power-LV,B: salinan pihak ketiga atau sumber sekunder,3,Kabel NYM
+tabel_perbandingan,"Kembla Selandia Baru, tabung refrigerasi tembaga",https://kembla.co.nz/?p=1821,A: sumber resmi,5,Pipa AC tembaga
+tabel_perbandingan,Listing marketplace Indotrading,https://en.indotrading.com/jual-kabel-nym/10,C: listing marketplace (klaim penjual),1,Kabel NYM
+tabel_perbandingan,"Mueller Industries, Streamline ACR (salinan distributor Sid Harvey)",https://www.sidharvey.com/documents/STREAMLINEACR.pdf,A: sumber resmi,3,Pipa AC tembaga
+tabel_perbandingan,"NIST Chemistry WebBook, chlorodifluoromethane",https://webbook.nist.gov/cgi/cbook.cgi?ID=C75456,A: sumber resmi,9,Freon R22
+tabel_perbandingan,"NIST Chemistry WebBook, trichlorofluoromethane",https://webbook.nist.gov/cgi/cbook.cgi?ID=C75694,A: sumber resmi,9,Freon R11
+tabel_perbandingan,NOAA CAMEO Chemicals,https://cameochemicals.noaa.gov/chemical/26023,A: sumber resmi,1,Freon R404a
+tabel_perbandingan,"PT KMI Wire and Cable, datasheet NYM",https://www.scribd.com/document/369568666/NYM-SNI-IEC,B: salinan pihak ketiga atau sumber sekunder,5,Kabel NYM
+tabel_perbandingan,"PT KMI Wire and Cable, datasheet NYM",https://www.scribd.com/document/617375201/NYM-KMI,B: salinan pihak ketiga atau sumber sekunder,1,Kabel NYM
+tabel_perbandingan,Permenperin No. 56 Tahun 2024,https://peraturan.go.id/filespengundangan/permenperin-no-56-tahun-2024.pdf,A: sumber resmi,1,Kabel NYM
+tabel_perbandingan,Sertifikat Kembla (ASTM B280-13),https://www.scribd.com/document/465088599/Kembla-Certificate,B: salinan pihak ketiga atau sumber sekunder,2,Pipa AC tembaga
+tabel_perbandingan,Skripsi UGM yang memuat spesifikasi kabel JEMBO NYM,https://etd.repository.ugm.ac.id/home/detail_pencarian_downloadfiles/551038,B: salinan pihak ketiga atau sumber sekunder,1,Kabel NYM
+tabel_perbandingan,"US Federal Register, 9 Mei 2024",https://govinfo.gov/content/pkg/FR-2024-05-09/pdf/2024-10067.pdf,A: sumber resmi,5,Freon R404a
+tabel_perbandingan,"Wilson Cables, kategori kabel gedung",https://wilsoncables.com/en/category/building-cables,A: sumber resmi,3,Kabel NYM
+katalog_toko.csv (kolom rincian),"Dibuat tim (sintetis): material, spesifikasi, pemakaian, skor, kelebihan, kekurangan. Nama, merek, kemasan, harga dari POS Herry Cool",-,-,22,22 item toko
+katalog_pembanding_*.csv,"Sintetis seluruhnya: kombinasi merek, jenis, dan ukuran yang umum. Bukan SKU nyata. Sifat zat freon disamakan dengan tabel terverifikasi",-,-,1040,7 jenis
+pasangan_*.csv,"Dibuat otomatis dari katalog; label relevansi dari aturan jenis, kemasan, dan varian",-,-,7248,22 item toko x pembanding

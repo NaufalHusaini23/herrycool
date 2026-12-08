@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herry Cool: contoh halaman produk</title>
+<style>
+  :root {
+    --ink: #12262f; --muted: #5a6f78; --page: #eef3f5; --surface: #fff; --line: #d3dee3;
+    --primary: #0b6e80; --primary-soft: #e3f1f4; --warn-bg: #fbf1de; --warn: #7a4a0d; --bad: #a33a2a;
+    --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--page); line-height: 1.5; }
+  :focus-visible { outline: 3px solid #f2a93b; outline-offset: 2px; }
+  header { background: var(--surface); border-bottom: 1px solid var(--line); padding: 14px 24px; }
+  header b { font-size: 19px; } header span { color: var(--muted); margin-left: 10px; }
+  main { max-width: 860px; margin: 28px auto 64px; padding: 0 20px; }
+  .note { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  label { font-weight: 600; display: block; margin-bottom: 6px; }
+  select { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-top: 18px; }
+  .card h2 { font-size: 17px; margin: 0 0 10px; }
+  .title { font-size: 24px; line-height: 1.25; margin: 0 0 4px; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .price { font-size: 22px; font-weight: 700; margin-top: 10px; }
+  .stok { display: inline-block; margin-left: 10px; font-size: 14px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
+  .stok.menipis { background: var(--warn-bg); color: var(--warn); }
+  .stok.habis { background: #f7e1dc; color: var(--bad); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
+  .badge.ai { background: var(--primary-soft); color: var(--primary); }
+  .badge.cadangan { background: var(--warn-bg); color: var(--warn); }
+  .expl p { margin: 0 0 8px; } .expl p:last-child { margin: 0; }
+  .alert { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-top: 12px; }
+  .wait { color: var(--muted); }
+  ul.pg { margin: 0; padding-left: 20px; } ul.pg li { margin-bottom: 4px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 520px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  td.scope-umum { color: var(--muted); }
+  .lvl { font-size: 11px; color: var(--warn); margin-left: 4px; }
+  ol.src { margin: 0; padding-left: 22px; font-size: 14px; } ol.src li { margin-bottom: 3px; overflow-wrap: anywhere; }
+  a { color: var(--primary); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header><b>Herry Cool</b><span>Contoh halaman produk</span></header>
+<main>
+  <p class="note">Halaman ini hanya contoh untuk melihat penjelasan produk, pengganti saat stok habis, dan tabel fakta bersumber. Tampilan sebenarnya dibuat oleh tim Full-Stack.</p>
+  <label for="pilih">Pilih produk</label>
+  <select id="pilih"><option value="">Memuat daftar produk...</option></select>
+
+  <div id="hasil" hidden>
+    <section class="card">
+      <h1 class="title" id="nama"></h1>
+      <div class="meta" id="meta"></div>
+      <div class="price"><span id="harga"></span><span class="stok" id="stok"></span></div>
+    </section>
+
+    <section class="card expl">
+      <h2>Penjelasan <span class="badge" id="badge"></span></h2>
+      <div id="penjelasan"></div>
+      <div class="alert" id="alert" hidden></div>
+    </section>
+
+    <section class="card" id="kartuGanti" hidden>
+      <h2>Produk pengganti</h2>
+      <div id="ganti"></div>
+    </section>
+
+    <section class="card">
+      <h2>Tabel fakta bersumber</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Berlaku untuk</th><th>Atribut</th><th>Nilai</th><th>Sumber</th></tr></thead>
+        <tbody id="tabel"></tbody>
+      </table></div>
+    </section>
+
+    <section class="card">
+      <h2>Sumber</h2>
+      <ol class="src" id="sumber"></ol>
+    </section>
+  </div>
+</main>
+
+<script>
+  // Kosong = API ada di server yang sama dengan halaman ini.
+  const API = "";
+  const $ = (id) => document.getElementById(id);
+  const rupiah = (n) => "Rp" + Number(n).toLocaleString("id-ID");
+  const angka = (n) => Number(n).toLocaleString("id-ID", { maximumFractionDigits: 2 });
+
+  function buat(tag, teks, kelas) {
+    const el = document.createElement(tag);
+    if (teks !== undefined) el.textContent = teks;
+    if (kelas) el.className = kelas;
+    return el;
+  }
+  function kosongkan(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  function infoStok(p) {
+    if (p.stock_status === "Habis" || !(p.stock > 0)) return ["Stok habis", "habis"];
+    return ["Stok " + angka(p.stock) + " " + p.stock_unit, p.stock_status === "Rendah" ? "menipis" : ""];
+  }
+  function linkAman(url, label) {          // hanya tautan http(s) yang dijadikan link
+    if (/^https?:\/\//i.test(url || "")) {
+      const a = buat("a", label); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; return a;
+    }
+    return document.createTextNode(label);
+  }
+
+  // ---- muat daftar produk, dikelompokkan menurut kemasan jenis ----
+  async function muatDaftar() {
+    const sel = $("pilih");
+    try {
+      const res = await fetch(API + "/products");
+      if (!res.ok) throw new Error(res.status);
+      const daftar = await res.json();
+      kosongkan(sel);
+      sel.appendChild(new Option("Pilih produk...", ""));
+      daftar.forEach((p) => sel.appendChild(new Option(p.name + (p.stock_status === "Habis" ? " (stok habis)" : ""), p.id)));
+    } catch (e) {
+      kosongkan(sel); sel.appendChild(new Option("Gagal memuat produk. Pastikan server API berjalan.", ""));
+    }
+  }
+
+  // ---- tampilkan satu produk ----
+  async function tampil(id) {
+    $("hasil").hidden = !id;
+    if (!id) return;
+    // Bersihkan dulu, lalu tampilkan status menunggu
+    ["nama", "meta", "harga", "stok", "tabel", "sumber", "ganti"].forEach((k) => kosongkan($(k)));
+    $("kartuGanti").hidden = true; $("alert").hidden = true; $("badge").textContent = ""; $("badge").className = "badge";
+    $("penjelasan").replaceChildren(buat("p", "Menyusun penjelasan...", "wait"));
+    const lambat = setTimeout(() => {
+      const w = buat("p", "Mohon tunggu sebentar, server sedang disiapkan...", "wait"); $("penjelasan").appendChild(w);
+    }, 10000);
+    try {
+      const res = await fetch(API + "/explain", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ product_id: id }) });
+      clearTimeout(lambat);
+      if (res.status === 429) { const d = await res.json(); $("penjelasan").replaceChildren(buat("p", d.detail)); return; }
+      if (!res.ok) { $("penjelasan").replaceChildren(buat("p", "Produk tidak bisa dimuat. Silakan coba lagi.")); return; }
+      isi(await res.json());
+    } catch (e) {
+      clearTimeout(lambat);
+      $("penjelasan").replaceChildren(buat("p", "Tidak bisa terhubung ke server. Silakan coba lagi."));
+    }
+  }
+
+  function isi(d) {
+    const p = d.product;
+    $("nama").textContent = p.name;
+    $("meta").textContent = "Merek: " + p.brand + " | Kemasan: " + p.packaging;
+    $("harga").textContent = rupiah(p.price_rp) + " " + p.price_unit;
+    const [teksStok, kelasStok] = infoStok(p);
+    $("stok").textContent = teksStok; $("stok").className = "stok " + kelasStok;
+
+    // Penjelasan: dipecah per baris kosong, penanda [n] tetap sebagai teks
+    const kotak = $("penjelasan"); kosongkan(kotak);
+    d.explanation.split(/\n{2,}/).forEach((para) => kotak.appendChild(buat("p", para)));
+    $("badge").textContent = d.explanation_source === "ai" ? "Ditulis AI" : "Teks sederhana tanpa AI";
+    $("badge").className = "badge " + (d.explanation_source === "ai" ? "ai" : "cadangan");
+    if (d.status === "unavailable") {
+      const a = $("alert"); a.hidden = false;
+      a.textContent = "Layanan penjelasan AI sedang tidak tersedia. Data produk dan tabel fakta di bawah tetap lengkap.";
+    }
+
+    // Pengganti saat stok habis
+    if (p.stock_status === "Habis") {
+      $("kartuGanti").hidden = false;
+      const kotakG = $("ganti"); kosongkan(kotakG);
+      if (d.replacements.length) {
+        const ul = buat("ul", undefined, "pg");
+        d.replacements.forEach((g) => ul.appendChild(buat("li", g.name + ": " + rupiah(g.price_rp) + " " + g.price_unit + ", stok " + angka(g.stock) + " " + g.stock_unit)));
+        kotakG.appendChild(ul);
+        kotakG.appendChild(buat("p", "Isi kemasan pengganti bisa berbeda dari produk yang habis. Pastikan jumlah yang Anda butuhkan ke toko.", "meta"));
+      } else {
+        kotakG.appendChild(buat("p", d.replacement_message || "Belum ada pengganti yang tersedia."));
+      }
+    }
+
+    // Tabel fakta
+    const tb = $("tabel");
+    d.comparison_table.forEach((b) => {
+      const tr = document.createElement("tr");
+      tr.appendChild(buat("td", b.scope, b.scope === "Semua merek" ? "scope-umum" : ""));
+      tr.appendChild(buat("td", b.attribute));
+      tr.appendChild(buat("td", b.value));
+      const ts = buat("td", "[" + b.source + "]");
+      if (b.level === "B") ts.appendChild(buat("span", "sekunder", "lvl"));
+      tr.appendChild(ts); tb.appendChild(tr);
+    });
+    if (!d.comparison_table.length) { const tr = document.createElement("tr"); const td = buat("td", "Belum ada fakta bersumber untuk jenis produk ini."); td.colSpan = 4; tr.appendChild(td); tb.appendChild(tr); }
+
+    // Daftar sumber
+    const ol = $("sumber");
+    d.sources.forEach((s) => {
+      const li = document.createElement("li");
+      li.appendChild(linkAman(s.url, s.label));
+      if (s.level === "B") li.appendChild(buat("span", " (sumber sekunder)", "lvl"));
+      ol.appendChild(li);
+    });
+  }
+
+  $("pilih").addEventListener("change", (e) => tampil(e.target.value));
+  muatDaftar();
+</script>
+</body>
+</html>
